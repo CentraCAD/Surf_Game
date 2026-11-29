@@ -14,7 +14,7 @@ John's multiplayer surf contest game, built in Godot 4.7 with typed GDScript.
 - **Model apart from view.** `src/core` and `src/wave` are plain `RefCounted` or
   `Resource` classes with no nodes, so they test headless. Scenes only read them.
 - **Controls are intents.** Input maps to a `SurferIntent` (turn_left, turn_right,
-  drive, back, compress; releasing compress is the extension). Maneuvers are recognized from combinations plus location and
+  drive, back, compress, tuck; releasing compress is the extension). Maneuvers are recognized from combinations plus location and
   timing; never bind a maneuver to a key. All keys are remappable.
 - **Typed GDScript**, `##` doc comments on every class and public function, names in
   plain surfing words (pocket, peel, shoulder), units in names or docs (`_m`, `_s`, `_deg`).
