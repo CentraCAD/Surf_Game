@@ -38,6 +38,8 @@ func celerity() -> float:
 
 
 ## Speed of the breaking point down the line, in m/s. This is John's "timing".
+## A high peel speed is what surfers call a quick wave (not a fast one: in
+## surfing, "fast" means the next wave comes soon after the last).
 func peel_speed() -> float:
 	return celerity() / tan(deg_to_rad(spec.peel_angle_deg))
 

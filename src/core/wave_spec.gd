@@ -12,10 +12,13 @@ enum Direction { RIGHT = 1, LEFT = -1 }
 @export var direction: Direction = Direction.RIGHT
 ## Breaking wave height, trough to crest, in meters.
 @export_range(0.3, 15.0, 0.1, "suffix:m") var height_m: float = 1.5
-## Swell period in seconds. Longer period carries more power.
-@export_range(6.0, 22.0, 0.5, "suffix:s") var period_s: float = 12.0
-## Angle between the breaking line and the wave crest. Small = fast and
-## hard to make; large = slow and forgiving. Pros make waves down to ~30 deg.
+## Swell period in seconds, as forecast sites show it: the time between one
+## crest and the next. Longer period carries more power. Waves inside a set
+## arrive roughly this far apart.
+@export_range(5.0, 22.0, 0.5, "suffix:s") var period_s: float = 10.0
+## Angle between the breaking line and the wave crest. Small = a quick wave,
+## where the lip races down the line and the surfer has to pump hard to keep
+## up; large = a lip that runs slowly and forgives. Pros make waves down to ~30 deg.
 @export_range(15.0, 80.0, 0.5, "suffix:deg") var peel_angle_deg: float = 45.0
 ## 0 = fat and crumbly, 1 = hollow and throwing. Shapes the face, not the timing.
 @export_range(0.0, 1.0, 0.01) var hollowness: float = 0.5
@@ -23,12 +26,17 @@ enum Direction { RIGHT = 1, LEFT = -1 }
 @export var start_time_s: float = 0.0
 ## Seed for anything random inside this wave (sections, spray), so it repeats.
 @export var seed: int = 0
+## Which set this wave belongs to, counting from 0. -1 when it is not in a set.
+@export var set_index: int = -1
+## An inside closeout: a small wave that breaks all at once during a flat
+## spell. Nothing to ride, but it can catch a surfer sitting too far inside.
+@export var is_closeout: bool = false
 
 
 func _init(
 		p_direction: Direction = Direction.RIGHT,
 		p_height_m: float = 1.5,
-		p_period_s: float = 12.0,
+		p_period_s: float = 10.0,
 		p_peel_angle_deg: float = 45.0,
 		p_start_time_s: float = 0.0,
 		p_seed: int = 0) -> void:
