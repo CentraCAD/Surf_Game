@@ -12,7 +12,8 @@ extends RefCounted
 ## extend without compressing first, so the release is a timing skill of its own:
 ## - Pop-up: press = the cobra (arms push, head and chest lift); release = the
 ##   feet swing under and the surfer stands.
-## - Bottom turn: turn away, compress, turn hard into the wave; releasing at the
+## - Bottom turn: a quick turn away, Space pressed right after it, then the hard
+##   turn into the wave makes a much stronger, more vertical bottom turn; releasing at the
 ##   right moment powers a stronger top turn.
 ## - Airs: compress into the ramp, extend off the lip.
 ## - Saves: compressing after a hard move can keep a wobbling surfer on their
