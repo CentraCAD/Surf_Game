@@ -1,0 +1,7 @@
+# Godot 4 cache and imports
+.godot/
+/android/
+*.tmp
+# OS clutter
+.DS_Store
+Thumbs.db
